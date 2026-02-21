@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Archivo {{ file_id }} — Reporte de Validación{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-1" style="font-size: .85rem;">
+            <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li class="breadcrumb-item active">Archivo {{ file_id }}</li>
+        </ol>
+    </nav>
+    <h1>Archivo {{ file_id }}</h1>
+    <p>Detalle de validación de negocio</p>
+</div>
+
+<!-- Summary cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Filas procesadas</div>
+            <div class="stat-value">{{ rows | format_number }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Errores</div>
+            <div class="stat-value severity-error">{{ report.error_count | format_number }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Advertencias</div>
+            <div class="stat-value severity-warning">{{ report.warning_count | format_number }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Total violaciones</div>
+            <div class="stat-value">{{ report.total_violations | format_number }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<form method="get" class="filter-bar">
+    <div class="d-flex align-items-center gap-2">
+        <label for="severity">Severidad:</label>
+        <select id="severity" name="severity" class="form-select form-select-sm" style="width: auto;" onchange="this.form.submit()">
+            <option value="">Todas</option>
+            <option value="error" {% if severity_filter == 'error' %}selected{% endif %}>Error</option>
+            <option value="warning" {% if severity_filter == 'warning' %}selected{% endif %}>Warning</option>
+        </select>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        <label for="rule">Regla:</label>
+        <select id="rule" name="rule" class="form-select form-select-sm" style="width: auto;" onchange="this.form.submit()">
+            <option value="">Todas</option>
+            {% for r in all_rules %}
+            <option value="{{ r }}" {% if rule_filter == r %}selected{% endif %}>{{ r }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="ms-auto" style="font-size: .85rem; color: var(--color-text-secondary);">
+        Mostrando {{ total }} violaciones
+    </div>
+</form>
+
+<!-- Violations table -->
+<div class="card-panel">
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>Línea</th>
+                    <th>Regla</th>
+                    <th>Severidad</th>
+                    <th>Columna</th>
+                    <th>Valor</th>
+                    <th>Mensaje</th>
+                    <th>Detalle</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in violations %}
+                <tr>
+                    <td>{{ v.row_line if v.row_line is not none else '-' }}</td>
+                    <td><code>{{ v.rule_name }}</code></td>
+                    <td>
+                        {% if v.severity == 'error' %}
+                        <span class="severity-error"><i class="bi bi-x-circle-fill"></i> error</span>
+                        {% else %}
+                        <span class="severity-warning"><i class="bi bi-exclamation-circle-fill"></i> warning</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ v.column or '-' }}</td>
+                    <td class="detail-cell">{{ v.value if v.value is not none else '-' }}</td>
+                    <td>{{ v.message }}</td>
+                    <td class="detail-cell">
+                        {% if v.details %}
+                        {% for k, val in v.details.items() %}
+                        <strong>{{ k }}:</strong> {{ val }}<br>
+                        {% endfor %}
+                        {% else %}
+                        -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+                {% if not violations %}
+                <tr>
+                    <td colspan="7" class="empty-state">
+                        <i class="bi bi-check-circle" style="font-size: 2rem; color: #d1d5db;"></i>
+                        <p>No hay violaciones con los filtros seleccionados</p>
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if total_pages > 1 %}
+    <div class="d-flex justify-content-between align-items-center px-3 py-2" style="border-top: 1px solid var(--color-border);">
+        <div style="font-size: .8rem; color: var(--color-text-secondary);">
+            Página {{ page }} de {{ total_pages }} ({{ total }} resultados)
+        </div>
+        <nav>
+            <ul class="pagination pagination-custom mb-0">
+                {% if page > 1 %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page - 1 }}&severity={{ severity_filter or '' }}&rule={{ rule_filter or '' }}">
+                        <i class="bi bi-chevron-left"></i>
+                    </a>
+                </li>
+                {% endif %}
+                {% for p in range(1, total_pages + 1) %}
+                {% if p == page %}
+                <li class="page-item active"><span class="page-link">{{ p }}</span></li>
+                {% elif p <= 3 or p > total_pages - 3 or (p >= page - 2 and p <= page + 2) %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ p }}&severity={{ severity_filter or '' }}&rule={{ rule_filter or '' }}">{{ p }}</a>
+                </li>
+                {% elif p == 4 or p == total_pages - 3 %}
+                <li class="page-item disabled"><span class="page-link">…</span></li>
+                {% endif %}
+                {% endfor %}
+                {% if page < total_pages %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page + 1 }}&severity={{ severity_filter or '' }}&rule={{ rule_filter or '' }}">
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

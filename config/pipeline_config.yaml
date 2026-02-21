@@ -1,0 +1,20 @@
+error_handling:
+  mode: strict
+  stop_on_structural_error: true
+  stop_on_referential_error: true
+  stop_on_business_error: true
+
+output:
+  report_format: both
+  report_dir: reports
+  log_dir: logs
+
+parsing:
+  expected_root_file_id: "501"
+
+load:
+  enabled: false
+  mode: upsert
+  batch_size: 1000
+  dry_run: false
+  schema: public

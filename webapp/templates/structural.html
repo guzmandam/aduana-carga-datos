@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Validación Estructural — Reporte{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-1" style="font-size: .85rem;">
+            <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li class="breadcrumb-item active">Estructural</li>
+        </ol>
+    </nav>
+    <h1>Validación Estructural</h1>
+    <p>Problemas de estructura encontrados durante el parsing de archivos ASC</p>
+</div>
+
+{% if issues %}
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Archivos con problemas</div>
+            <div class="stat-value severity-error">{{ issues | length }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Total problemas</div>
+            <div class="stat-value severity-error">
+                {{ issues.values() | map('length') | sum }}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% for file_id, file_issues in issues.items() %}
+<div class="card-panel mb-3">
+    <div class="card-header-custom">
+        <h5><i class="bi bi-file-earmark-code me-2"></i>Archivo {{ file_id }}</h5>
+        <span class="badge bg-danger">{{ file_issues | length }} problema(s)</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Mensaje</th>
+                    <th>Detalle</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for issue in file_issues %}
+                <tr>
+                    <td><code>{{ issue.kind if issue.kind is defined else '-' }}</code></td>
+                    <td>{{ issue.message }}</td>
+                    <td class="detail-cell">
+                        {% for k, v in issue.items() if k not in ('kind', 'message') %}
+                        <strong>{{ k }}:</strong> {{ v }}<br>
+                        {% endfor %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endfor %}
+
+{% else %}
+<div class="card-panel">
+    <div class="empty-state">
+        <i class="bi bi-check-circle" style="font-size: 3rem; color: #059669;"></i>
+        <h5 class="mt-3" style="color: #059669;">Sin problemas estructurales</h5>
+        <p>Todos los archivos ASC fueron parseados correctamente.</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

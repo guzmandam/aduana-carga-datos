@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block title %}Carga a BD — Reporte{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-1" style="font-size: .85rem;">
+            <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li class="breadcrumb-item active">Carga</li>
+        </ol>
+    </nav>
+    <h1>Carga a Base de Datos</h1>
+    <p>Resultados de la etapa de carga (Fase 6)</p>
+</div>
+
+{% if load_result %}
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-label">Estado</div>
+                    <div>
+                        {% if load_result.dry_run %}
+                        <span class="status-badge dry-run"><i class="bi bi-shield-check"></i> Dry Run</span>
+                        {% elif load_result.success %}
+                        <span class="status-badge success"><i class="bi bi-check-circle-fill"></i> Exitoso</span>
+                        {% else %}
+                        <span class="status-badge failure"><i class="bi bi-x-circle-fill"></i> Error</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="stat-icon {% if load_result.success %}success{% else %}danger{% endif %}">
+                    <i class="bi bi-database"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Modo</div>
+            <div class="stat-value" style="text-transform: capitalize;">{{ load_result.mode }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Filas cargadas</div>
+            <div class="stat-value">{{ load_result.total_rows_loaded | format_number }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Batches totales</div>
+            <div class="stat-value">{{ load_result.total_batches | format_number }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-8">
+        <div class="card-panel">
+            <div class="card-header-custom">
+                <h5>Filas por tabla</h5>
+            </div>
+            <div class="p-3">
+                <div class="chart-container">
+                    <canvas id="loadChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-panel">
+            <div class="card-header-custom">
+                <h5>Distribución de estado</h5>
+            </div>
+            <div class="p-3">
+                <div class="chart-container">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Table results -->
+<div class="card-panel">
+    <div class="card-header-custom">
+        <h5><i class="bi bi-table me-2"></i>Detalle por tabla</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>Archivo</th>
+                    <th>Tabla</th>
+                    <th class="text-end">Filas totales</th>
+                    <th class="text-end">Filas cargadas</th>
+                    <th class="text-end">Batches</th>
+                    <th>Estado</th>
+                    <th>Error</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tr in load_result.table_results %}
+                <tr>
+                    <td><strong>{{ tr.file_id }}</strong></td>
+                    <td><code>{{ tr.table_name }}</code></td>
+                    <td class="text-end">{{ tr.rows_total | format_number }}</td>
+                    <td class="text-end">{{ tr.rows_loaded | format_number }}</td>
+                    <td class="text-end">{{ tr.batches }}</td>
+                    <td>
+                        {% if tr.status == 'dry_run' %}
+                        <span class="status-badge dry-run" style="font-size: .75rem;"><i class="bi bi-shield-check"></i> dry_run</span>
+                        {% elif tr.status == 'success' %}
+                        <span class="status-badge success" style="font-size: .75rem;"><i class="bi bi-check"></i> success</span>
+                        {% elif tr.status == 'skipped_empty' %}
+                        <span class="badge bg-secondary">skipped</span>
+                        {% else %}
+                        <span class="status-badge failure" style="font-size: .75rem;"><i class="bi bi-x"></i> {{ tr.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="detail-cell">{{ tr.error or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% else %}
+<div class="card-panel">
+    <div class="empty-state">
+        <i class="bi bi-database-x" style="font-size: 3rem; color: #d1d5db;"></i>
+        <h5 class="mt-3">Sin datos de carga</h5>
+        <p>La etapa de carga no fue ejecutada en esta corrida del pipeline.</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if load_result and load_result.table_results %}
+<script>
+const tableResults = {{ load_result.table_results | tojson }};
+
+new Chart(document.getElementById('loadChart'), {
+    type: 'bar',
+    data: {
+        labels: tableResults.map(t => t.file_id),
+        datasets: [{
+            label: 'Filas cargadas',
+            data: tableResults.map(t => t.rows_loaded),
+            backgroundColor: '#dbeafe',
+            borderColor: '#2563eb',
+            borderWidth: 1.5,
+            borderRadius: 4,
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, ticks: { precision: 0 } }
+        }
+    }
+});
+
+const statusCounts = {};
+tableResults.forEach(t => {
+    statusCounts[t.status] = (statusCounts[t.status] || 0) + 1;
+});
+const statusColors = {
+    'dry_run': '#fef3c7',
+    'success': '#d1fae5',
+    'skipped_empty': '#e5e7eb',
+    'error': '#fee2e2'
+};
+const statusBorders = {
+    'dry_run': '#d97706',
+    'success': '#059669',
+    'skipped_empty': '#6b7280',
+    'error': '#dc2626'
+};
+
+new Chart(document.getElementById('statusChart'), {
+    type: 'doughnut',
+    data: {
+        labels: Object.keys(statusCounts),
+        datasets: [{
+            data: Object.values(statusCounts),
+            backgroundColor: Object.keys(statusCounts).map(s => statusColors[s] || '#e5e7eb'),
+            borderColor: Object.keys(statusCounts).map(s => statusBorders[s] || '#6b7280'),
+            borderWidth: 2,
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'bottom' }
+        }
+    }
+});
+</script>
+{% endif %}
+{% endblock %}

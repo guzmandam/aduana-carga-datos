@@ -1,0 +1,34 @@
+rules:
+  non_negative:
+    enabled: true
+    severity: error
+  sequence_min_one:
+    enabled: true
+    severity: error
+  catalog_values:
+    enabled: false
+    severity: warning
+  date_consistency:
+    enabled: true
+    severity: error
+  date_future:
+    enabled: true
+    severity: warning
+  duplicates_pk:
+    enabled: true
+    severity: error
+  duplicates_505_factura:
+    enabled: true
+    severity: warning
+  patente_format:
+    enabled: true
+    severity: error
+  sat_import_requires_valor_dolares:
+    enabled: true
+    severity: warning
+  normalization:
+    enabled: true
+    severity: warning
+  normalize_special_characters:
+    enabled: true
+    severity: warning

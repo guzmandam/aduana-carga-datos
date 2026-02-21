@@ -1,0 +1,3313 @@
+{
+  "schema_version": "1.0.0",
+  "source_doc": "docs/data_structure.md",
+  "generated_at": "2026-02-14",
+  "global_rules": {
+    "delimiter": "|",
+    "encoding": "latin-1",
+    "ignore_trailing_empty_line": true,
+    "null_normalization": {
+      "global_tokens": [
+        "",
+        " "
+      ],
+      "column_overrides": {
+        "701": {
+          "PedimentoOriginal": [
+            "0"
+          ],
+          "PatenteAduanalOrig": [
+            "0"
+          ],
+          "SeccionAduaneraDespOrig": [
+            " "
+          ]
+        }
+      }
+    },
+    "timestamp_logical_name": "FechaPagoReal",
+    "irregular_headers": {
+      "506": {
+        "FechaValidacionPagoR": "FechaPagoReal"
+      },
+      "507": {
+        "FechaValidacionPagoR": "FechaPagoReal"
+      },
+      "511": {
+        "FechaValidacionPagoR": "FechaPagoReal"
+      },
+      "520": {
+        "MunicpioDestinatario": "MunicipioDestinatario"
+      }
+    }
+  },
+  "tables": {
+    "501": {
+      "description": "Datos generales del pedimento",
+      "group": "500",
+      "level": "pedimento",
+      "allows_empty": false,
+      "declared_column_count": 31,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho. Conforme al Ap\u00e9ndice 1, Anexo 22 RGCE",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "TipoOperacion",
+          "description": "Clave de tipo de operaci\u00f3n",
+          "declared_type": "CAR\u00c1CTER(1)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 1
+        },
+        {
+          "name": "ClaveDocumento",
+          "description": "Clave de documento. Conforme al Ap\u00e9ndice 2, Anexo 22 RGCE",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "SeccionAduaneraEntrada",
+          "description": "Clave de secci\u00f3n aduanera de entrada. Conforme al Ap\u00e9ndice 1, Anexo 22 RGCE",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "CurpContribuyente",
+          "description": "CURP del importador/exportador",
+          "declared_type": "CAR\u00c1CTER(18)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 18
+        },
+        {
+          "name": "Rfc",
+          "description": "RFC del importador/exportador",
+          "declared_type": "CAR\u00c1CTER(13)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 13
+        },
+        {
+          "name": "CurpAgenteA",
+          "description": "CURP del agente aduanal, mandatario o apoderado que firma el pedimento",
+          "declared_type": "CAR\u00c1CTER(18)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 18
+        },
+        {
+          "name": "TipoCambio",
+          "description": "Tipo de cambio MXN/USD",
+          "declared_type": "NUM\u00c9RICO(9,5)",
+          "nullable": false,
+          "type": "decimal",
+          "precision": 9,
+          "scale": 5
+        },
+        {
+          "name": "TotalFletes",
+          "description": "Importe de fletes en MXN",
+          "declared_type": "NUM\u00c9RICO(12,0)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 12,
+          "scale": 0
+        },
+        {
+          "name": "TotalSeguros",
+          "description": "Importe de seguros (Art. 56 fracc. I, Ley Aduanera)",
+          "declared_type": "NUM\u00c9RICO(12,0)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 12,
+          "scale": 0
+        },
+        {
+          "name": "TotalEmbalajes",
+          "description": "Importe de empaques y embalajes en MXN (Art. 65 fracc. I, Ley Aduanera)",
+          "declared_type": "NUM\u00c9RICO(12,0)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 12,
+          "scale": 0
+        },
+        {
+          "name": "TotalIncrementables",
+          "description": "Importe de conceptos que incrementan el precio pagado",
+          "declared_type": "NUM\u00c9RICO(12,0)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 12,
+          "scale": 0
+        },
+        {
+          "name": "TotalDeducibles",
+          "description": "Importe de deducibles",
+          "declared_type": "NUM\u00c9RICO(12,0)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 12,
+          "scale": 0
+        },
+        {
+          "name": "PesoBrutoMercancia",
+          "description": "Peso bruto de la mercanc\u00eda",
+          "declared_type": "NUM\u00c9RICO(14,3)",
+          "nullable": false,
+          "type": "decimal",
+          "precision": 14,
+          "scale": 3
+        },
+        {
+          "name": "MedioTransporteSalida",
+          "description": "Clave medio de transporte de salida. Ap\u00e9ndice 3, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": true,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "MedioTransporteArribo",
+          "description": "Clave medio de transporte de arribo. Ap\u00e9ndice 3, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": true,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "MedioTransporteEntrada_Salida",
+          "description": "Clave medio de transporte de entrada o salida. Ap\u00e9ndice 3, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": true,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "DestinoMercancia",
+          "description": "Clave de destino. Ap\u00e9ndice 15, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "NombreContribuyente",
+          "description": "Nombre/raz\u00f3n social del importador o exportador (como en RFC)",
+          "declared_type": "CAR\u00c1CTER(120)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 120
+        },
+        {
+          "name": "CalleContribuyente",
+          "description": "Calle del domicilio del contribuyente",
+          "declared_type": "CAR\u00c1CTER(80)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 80
+        },
+        {
+          "name": "NumInteriorContribuyente",
+          "description": "N\u00famero interior del domicilio",
+          "declared_type": "CAR\u00c1CTER(10)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 10
+        },
+        {
+          "name": "NumExteriorContribuyente",
+          "description": "N\u00famero exterior del domicilio",
+          "declared_type": "CAR\u00c1CTER(10)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 10
+        },
+        {
+          "name": "CPContribuyente",
+          "description": "C\u00f3digo postal del domicilio",
+          "declared_type": "CAR\u00c1CTER(10)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 10
+        },
+        {
+          "name": "MunicipioContribuyente",
+          "description": "Municipio/Ciudad del domicilio",
+          "declared_type": "CAR\u00c1CTER(80)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 80
+        },
+        {
+          "name": "EntidadFedContribuyente",
+          "description": "Clave de entidad federativa del domicilio",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "PaisContribuyente",
+          "description": "Clave de pa\u00eds del domicilio",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "TipoPedimento",
+          "description": "Clave de tipo de pedimento",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "FechaRecepcionPedimento",
+          "description": "Fecha de recepci\u00f3n del pedimento",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera"
+      ],
+      "parent": null,
+      "children": [
+        "502",
+        "503",
+        "504",
+        "505",
+        "506",
+        "507",
+        "508",
+        "509",
+        "510",
+        "511",
+        "512",
+        "520",
+        "551",
+        "701",
+        "702"
+      ],
+      "domain_catalog_refs": [],
+      "foreign_keys": []
+    },
+    "502": {
+      "description": "Transporte de las mercanc\u00edas",
+      "group": "500",
+      "level": "pedimento",
+      "allows_empty": true,
+      "declared_column_count": 9,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho. Ap\u00e9ndice 1, Anexo 22 RGCE",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "RfcTransportista",
+          "description": "RFC del transportista",
+          "declared_type": "CAR\u00c1CTER(13)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 13
+        },
+        {
+          "name": "CurpTransportista",
+          "description": "CURP del transportista (cuando sea persona f\u00edsica)",
+          "declared_type": "CAR\u00c1CTER(18)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 18
+        },
+        {
+          "name": "NombreTransportista",
+          "description": "Nombre o raz\u00f3n social del transportista (como en RFC)",
+          "declared_type": "CAR\u00c1CTER(120)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 120
+        },
+        {
+          "name": "PaisTransporte",
+          "description": "Clave de pa\u00eds del transporte. Ap\u00e9ndice 4, Anexo 22 RGCE",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "IdentificadorTransporte",
+          "description": "Identificaci\u00f3n del transporte que introduce mercanc\u00edas a territorio nacional",
+          "declared_type": "CAR\u00c1CTER(17)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 17
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "RfcTransportista"
+      ],
+      "parent": "501",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    },
+    "503": {
+      "description": "Gu\u00edas (BL/AWB)",
+      "group": "500",
+      "level": "pedimento",
+      "allows_empty": true,
+      "declared_column_count": 6,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "NumeroGuia",
+          "description": "N\u00famero de gu\u00eda a\u00e9rea, manifiesto o conocimiento de embarque",
+          "declared_type": "CAR\u00c1CTER(20)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 20
+        },
+        {
+          "name": "TipoGuia",
+          "description": "Tipo de gu\u00eda",
+          "declared_type": "CAR\u00c1CTER(1)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 1
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "NumeroGuia"
+      ],
+      "parent": "501",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    },
+    "504": {
+      "description": "Contenedores",
+      "group": "500",
+      "level": "pedimento",
+      "allows_empty": true,
+      "declared_column_count": 6,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "NumContenedor",
+          "description": "Letras y n\u00fameros de contenedores, carros de ferrocarril o n\u00famero econ\u00f3mico del veh\u00edculo",
+          "declared_type": "CAR\u00c1CTER(12)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 12
+        },
+        {
+          "name": "TipoContenedor",
+          "description": "Clave de tipo de contenedor. Ap\u00e9ndice 10, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "NumContenedor"
+      ],
+      "parent": "501",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    },
+    "505": {
+      "description": "Facturas / Proveedores",
+      "group": "500",
+      "level": "pedimento",
+      "allows_empty": true,
+      "declared_column_count": 19,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "FechaFacturacion",
+          "description": "Fecha en que se realiz\u00f3 la facturaci\u00f3n",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "date"
+        },
+        {
+          "name": "NumeroFactura",
+          "description": "N\u00famero de factura comercial que ampara las mercanc\u00edas",
+          "declared_type": "CAR\u00c1CTER(15)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 15
+        },
+        {
+          "name": "TerminoFacturacion",
+          "description": "Clave de t\u00e9rmino de facturaci\u00f3n. Ap\u00e9ndice 14, Anexo 22 RGCE",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "MonedaFacturacion",
+          "description": "Clave de moneda de facturaci\u00f3n. Ap\u00e9ndice 5, Anexo 22 RGCE",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "ValorDolares",
+          "description": "Valor en d\u00f3lares de la mercanc\u00eda",
+          "declared_type": "NUM\u00c9RICO(14,2)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 14,
+          "scale": 2
+        },
+        {
+          "name": "ValorMonedaExtranjera",
+          "description": "Valor en moneda extranjera de la mercanc\u00eda",
+          "declared_type": "NUM\u00c9RICO(14,2)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 14,
+          "scale": 2
+        },
+        {
+          "name": "PaisFacturacion",
+          "description": "Clave de pa\u00eds de facturaci\u00f3n. Ap\u00e9ndice 4, Anexo 22 RGCE",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "EntidadFedFacturacion",
+          "description": "Clave de entidad federativa de la facturaci\u00f3n",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "IndentFiscalProveedor",
+          "description": "Identificaci\u00f3n fiscal del proveedor",
+          "declared_type": "CAR\u00c1CTER(17)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 17
+        },
+        {
+          "name": "ProveedorMercancia",
+          "description": "Nombre/raz\u00f3n social del proveedor o comprador de las mercanc\u00edas",
+          "declared_type": "CAR\u00c1CTER(120)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 120
+        },
+        {
+          "name": "CalleProveedor",
+          "description": "Calle del domicilio del proveedor",
+          "declared_type": "CAR\u00c1CTER(80)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 80
+        },
+        {
+          "name": "NumInteriorProveedor",
+          "description": "N\u00famero interior del domicilio del proveedor",
+          "declared_type": "CAR\u00c1CTER(10)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 10
+        },
+        {
+          "name": "NumExteriorProveedor",
+          "description": "N\u00famero exterior del domicilio del proveedor",
+          "declared_type": "CAR\u00c1CTER(10)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 10
+        },
+        {
+          "name": "CpProveedor",
+          "description": "C\u00f3digo postal del domicilio del proveedor",
+          "declared_type": "CAR\u00c1CTER(10)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 10
+        },
+        {
+          "name": "MunicipioProveedor",
+          "description": "Municipio/Ciudad del domicilio del proveedor",
+          "declared_type": "CAR\u00c1CTER(80)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 80
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "NumeroFactura"
+      ],
+      "parent": "501",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    },
+    "506": {
+      "description": "Fechas del pedimento",
+      "group": "500",
+      "level": "pedimento",
+      "allows_empty": true,
+      "declared_column_count": 6,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "TipoFecha",
+          "description": "Clave del tipo de fecha",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "FechaOperacion",
+          "description": "Fecha en que se efectu\u00f3 la operaci\u00f3n",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "date"
+        },
+        {
+          "name": "FechaValidacionPagoR",
+          "description": "Fecha de validaci\u00f3n o pago real",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime",
+          "logical_name": "FechaPagoReal"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "TipoFecha"
+      ],
+      "parent": "501",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    },
+    "507": {
+      "description": "Casos del pedimento (nivel general)",
+      "group": "500",
+      "level": "pedimento",
+      "allows_empty": true,
+      "declared_column_count": 8,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "ClaveCaso",
+          "description": "Clave de caso. Ap\u00e9ndice 8, Anexo 22 RGCE. Columna \"NIVEL\" = \"G\" (General)",
+          "declared_type": "CAR\u00c1CTER(2)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 2
+        },
+        {
+          "name": "IdentificadorCaso",
+          "description": "Identificador del caso. Ap\u00e9ndice 8, Anexo 22 RGCE, nivel \"G\"",
+          "declared_type": "CAR\u00c1CTER(20)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 20
+        },
+        {
+          "name": "TipoPedimento",
+          "description": "Clave de tipo de pedimento",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "ComplementoCaso",
+          "description": "Complemento del identificador que aplica",
+          "declared_type": "CAR\u00c1CTER(30)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 30
+        },
+        {
+          "name": "FechaValidacionPagoR",
+          "description": "Fecha de validaci\u00f3n o pago real",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime",
+          "logical_name": "FechaPagoReal"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "ClaveCaso",
+        "IdentificadorCaso"
+      ],
+      "parent": "501",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    },
+    "508": {
+      "description": "Cuentas aduaneras de garant\u00eda del pedimento",
+      "group": "500",
+      "level": "pedimento",
+      "allows_empty": true,
+      "declared_column_count": 14,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "InstitucionEmisora",
+          "description": "Clave de la instituci\u00f3n emisora de la constancia de dep\u00f3sito, autorizada por SHCP, conforme al Anexo 22",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "NumeroCuenta",
+          "description": "N\u00famero de cuenta de garant\u00eda asignada por la instituci\u00f3n emisora",
+          "declared_type": "ENTERO(17)",
+          "nullable": false,
+          "type": "int",
+          "digits": 17
+        },
+        {
+          "name": "FolioConstancia",
+          "description": "Folio de la constancia de dep\u00f3sito en Cuenta Aduanera / Cuenta Aduanera de Garant\u00eda",
+          "declared_type": "CAR\u00c1CTER(17)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 17
+        },
+        {
+          "name": "FechaConstancia",
+          "description": "Fecha de constancia emitida por la instituci\u00f3n emisora",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "date"
+        },
+        {
+          "name": "TipoCuenta",
+          "description": "Clave de tipo de cuenta",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "ClaveGarantia",
+          "description": "Clave del tipo de garant\u00eda",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "ValorUnitarioTitulo",
+          "description": "Valor unitario del t\u00edtulo",
+          "declared_type": "NUM\u00c9RICO(14,4)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 14,
+          "scale": 4
+        },
+        {
+          "name": "TotalGarantia",
+          "description": "Importe total que ampara la constancia",
+          "declared_type": "NUM\u00c9RICO(14,2)",
+          "nullable": false,
+          "type": "decimal",
+          "precision": 14,
+          "scale": 2
+        },
+        {
+          "name": "CantidadUnidades",
+          "description": "Cantidad en unidades de medida del precio estimado",
+          "declared_type": "NUM\u00c9RICO(14,4)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 14,
+          "scale": 4
+        },
+        {
+          "name": "TitulosAsignados",
+          "description": "T\u00edtulos asignados",
+          "declared_type": "NUM\u00c9RICO(11,4)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 11,
+          "scale": 4
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "NumeroCuenta",
+        "FolioConstancia"
+      ],
+      "parent": "501",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    },
+    "509": {
+      "description": "Tasas de contribuci\u00f3n del pedimento",
+      "group": "500",
+      "level": "pedimento",
+      "allows_empty": true,
+      "declared_column_count": 8,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "ClaveContribucion",
+          "description": "Clave de contribuci\u00f3n. Ap\u00e9ndice 12, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "TasaContribucion",
+          "description": "Importe de la tasa de la contribuci\u00f3n",
+          "declared_type": "NUM\u00c9RICO(10,5)",
+          "nullable": false,
+          "type": "decimal",
+          "precision": 10,
+          "scale": 5
+        },
+        {
+          "name": "TipoTasa",
+          "description": "Clave de tipo de la tasa. Ap\u00e9ndice 18, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "TipoPedimento",
+          "description": "Clave de tipo de pedimento",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "ClaveContribucion",
+        "TipoPedimento"
+      ],
+      "parent": "501",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    },
+    "510": {
+      "description": "Contribuciones (pagos) del pedimento",
+      "group": "500",
+      "level": "pedimento",
+      "allows_empty": true,
+      "declared_column_count": 8,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "ClaveContribucion",
+          "description": "Clave de contribuci\u00f3n. Ap\u00e9ndice 12, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "FormaPago",
+          "description": "Clave de forma de pago. Ap\u00e9ndice 13, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "ImportePago",
+          "description": "Importe del pago",
+          "declared_type": "NUM\u00c9RICO(12,0)",
+          "nullable": false,
+          "type": "decimal",
+          "precision": 12,
+          "scale": 0
+        },
+        {
+          "name": "TipoPedimento",
+          "description": "Clave de tipo de pedimento",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "ClaveContribucion",
+        "TipoPedimento"
+      ],
+      "parent": "501",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    },
+    "511": {
+      "description": "Observaciones del pedimento",
+      "group": "500",
+      "level": "pedimento",
+      "allows_empty": true,
+      "declared_column_count": 7,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "SecuenciaObservacion",
+          "description": "N\u00famero consecutivo de las observaciones",
+          "declared_type": "ENTERO(3)",
+          "nullable": false,
+          "type": "int",
+          "digits": 3
+        },
+        {
+          "name": "Observaciones",
+          "description": "Observaciones aplicables a nivel pedimento",
+          "declared_type": "CAR\u00c1CTER(120)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 120
+        },
+        {
+          "name": "TipoPedimento",
+          "description": "Clave de tipo de pedimento",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "FechaValidacionPagoR",
+          "description": "Fecha de validaci\u00f3n o de pago real",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime",
+          "logical_name": "FechaPagoReal"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "SecuenciaObservacion"
+      ],
+      "parent": "501",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    },
+    "512": {
+      "description": "Descargos de mercanc\u00edas",
+      "group": "500",
+      "level": "pedimento",
+      "allows_empty": true,
+      "declared_column_count": 13,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "PatenteAduanalOrig",
+          "description": "N\u00famero de patente del agente aduanal original",
+          "declared_type": "ENTERO(4)",
+          "nullable": false,
+          "type": "int",
+          "digits": 4
+        },
+        {
+          "name": "PedimentoOriginal",
+          "description": "N\u00famero de pedimento original",
+          "declared_type": "ENTERO(7)",
+          "nullable": false,
+          "type": "int",
+          "digits": 7
+        },
+        {
+          "name": "SeccionAduaneraDespOrig",
+          "description": "Clave de secci\u00f3n aduanera de despacho original (origen del tr\u00e1nsito)",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "DocumentoOriginal",
+          "description": "Clave de documento original. Ap\u00e9ndice 2, Anexo 22 RGCE (en fecha de operaci\u00f3n original)",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "FechaOperacionOrig",
+          "description": "Fecha en que se efectu\u00f3 la operaci\u00f3n original",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "date"
+        },
+        {
+          "name": "FraccionOriginal",
+          "description": "Fracci\u00f3n arancelaria original",
+          "declared_type": "CAR\u00c1CTER(8)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 8
+        },
+        {
+          "name": "UnidadMedida",
+          "description": "Clave de unidad de medida original. Ap\u00e9ndice 7, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "MercanciaDescargada",
+          "description": "Cantidad de mercanc\u00eda descargada",
+          "declared_type": "NUM\u00c9RICO(15,3)",
+          "nullable": false,
+          "type": "decimal",
+          "precision": 15,
+          "scale": 3
+        },
+        {
+          "name": "TipoPedimento",
+          "description": "Clave de tipo de pedimento",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "PedimentoOriginal",
+        "FraccionOriginal"
+      ],
+      "parent": "501",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    },
+    "520": {
+      "description": "Destinatarios de la mercanc\u00eda",
+      "group": "500",
+      "level": "pedimento",
+      "allows_empty": true,
+      "declared_column_count": 12,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "IndentFiscalDestinatario",
+          "description": "Clave de identificaci\u00f3n fiscal del destinatario",
+          "declared_type": "CAR\u00c1CTER(17)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 17
+        },
+        {
+          "name": "NombreDestinatarioMercancia",
+          "description": "Nombre/raz\u00f3n social del destinatario de las mercanc\u00edas",
+          "declared_type": "CAR\u00c1CTER(120)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 120
+        },
+        {
+          "name": "CalleDestinatario",
+          "description": "Calle del domicilio del destinatario",
+          "declared_type": "CAR\u00c1CTER(80)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 80
+        },
+        {
+          "name": "NumInteriorDestinatario",
+          "description": "N\u00famero interior del domicilio del destinatario",
+          "declared_type": "CAR\u00c1CTER(10)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 10
+        },
+        {
+          "name": "NumExteriorDestinatario",
+          "description": "N\u00famero exterior del domicilio del destinatario",
+          "declared_type": "CAR\u00c1CTER(10)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 10
+        },
+        {
+          "name": "CpDestinatario",
+          "description": "C\u00f3digo postal del domicilio del destinatario",
+          "declared_type": "CAR\u00c1CTER(10)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 10
+        },
+        {
+          "name": "MunicpioDestinatario",
+          "description": "Municipio/Ciudad del domicilio del destinatario",
+          "declared_type": "CAR\u00c1CTER(80)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 80,
+          "logical_name": "MunicipioDestinatario"
+        },
+        {
+          "name": "PaisDestinatario",
+          "description": "Clave de pa\u00eds del domicilio del destinatario. Ap\u00e9ndice 4, Anexo 22",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "IndentFiscalDestinatario"
+      ],
+      "parent": "501",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    },
+    "551": {
+      "description": "Partidas (fracciones arancelarias / mercanc\u00edas)",
+      "group": "551",
+      "level": "partida",
+      "allows_empty": false,
+      "declared_column_count": 30,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "Fraccion",
+          "description": "Fracci\u00f3n arancelaria aplicable a la mercanc\u00eda conforme a la TIGIE",
+          "declared_type": "CAR\u00c1CTER(8)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 8
+        },
+        {
+          "name": "SecuenciaFraccion",
+          "description": "N\u00famero de la secuencia de la fracci\u00f3n en el pedimento",
+          "declared_type": "ENTERO(5)",
+          "nullable": false,
+          "type": "int",
+          "digits": 5
+        },
+        {
+          "name": "SubdivisionFraccion",
+          "description": "Clave de la subdivisi\u00f3n de la fracci\u00f3n arancelaria",
+          "declared_type": "ENTERO(8)",
+          "nullable": true,
+          "type": "int",
+          "digits": 8
+        },
+        {
+          "name": "DescripcionMercancia",
+          "description": "Descripci\u00f3n de la mercanc\u00eda",
+          "declared_type": "CAR\u00c1CTER(250)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 250
+        },
+        {
+          "name": "PrecioUnitario",
+          "description": "Importe del precio unitario",
+          "declared_type": "NUM\u00c9RICO(15,5)",
+          "nullable": false,
+          "type": "decimal",
+          "precision": 15,
+          "scale": 5
+        },
+        {
+          "name": "ValorAduana",
+          "description": "Valor en aduana en MXN (T\u00edtulo Tercero, Cap. III, Sec. Primera, Ley Aduanera)",
+          "declared_type": "NUM\u00c9RICO(12,0)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 12,
+          "scale": 0
+        },
+        {
+          "name": "ValorComercial",
+          "description": "Valor en MXN sin fletes, seguros ni otros conceptos. En exportaci\u00f3n = valor comercial",
+          "declared_type": "NUM\u00c9RICO(12,0)",
+          "nullable": false,
+          "type": "decimal",
+          "precision": 12,
+          "scale": 0
+        },
+        {
+          "name": "ValorDolares",
+          "description": "Valor en d\u00f3lares de la mercanc\u00eda",
+          "declared_type": "NUM\u00c9RICO(14,2)",
+          "nullable": false,
+          "type": "decimal",
+          "precision": 14,
+          "scale": 2
+        },
+        {
+          "name": "CantidadUMComercial",
+          "description": "Cantidad en unidades de medida comercial (seg\u00fan factura)",
+          "declared_type": "NUM\u00c9RICO(15,3)",
+          "nullable": false,
+          "type": "decimal",
+          "precision": 15,
+          "scale": 3
+        },
+        {
+          "name": "UnidadMedidaComercial",
+          "description": "Clave de unidad de medida comercial. Ap\u00e9ndice 7, Anexo 22",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "CantidadUMTarifa",
+          "description": "Cantidad en unidades de medida de la tarifa (conforme a TIGIE)",
+          "declared_type": "NUM\u00c9RICO(15,3)",
+          "nullable": false,
+          "type": "decimal",
+          "precision": 15,
+          "scale": 3
+        },
+        {
+          "name": "UnidadMedidaTarifa",
+          "description": "Clave de unidad de medida de la tarifa. Ap\u00e9ndice 7, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "ValorAgregado",
+          "description": "Valor agregado. Anexo 22 RGCE",
+          "declared_type": "NUM\u00c9RICO(12,0)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 12,
+          "scale": 0
+        },
+        {
+          "name": "ClaveVinculacion",
+          "description": "Clave de vinculaci\u00f3n comercial",
+          "declared_type": "ENTERO(2)",
+          "nullable": true,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "MetodoValorizacion",
+          "description": "Clave de m\u00e9todo de valorizaci\u00f3n. Ap\u00e9ndice 11, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": true,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "CodigoMercanciaProducto",
+          "description": "C\u00f3digo de la mercanc\u00eda o producto",
+          "declared_type": "CAR\u00c1CTER(20)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 20
+        },
+        {
+          "name": "MarcaMercanciaProducto",
+          "description": "Marca de la mercanc\u00eda o producto",
+          "declared_type": "CAR\u00c1CTER(80)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 80
+        },
+        {
+          "name": "ModeloMercanciaProducto",
+          "description": "Modelo de la mercanc\u00eda o producto",
+          "declared_type": "CAR\u00c1CTER(80)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 80
+        },
+        {
+          "name": "PaisOrigenDestino",
+          "description": "Clave de pa\u00eds origen/destino. Ap\u00e9ndice 4, Anexo 22 RGCE",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "PaisCompradorVendedor",
+          "description": "Clave de pa\u00eds comprador/vendedor. Ap\u00e9ndice 4, Anexo 22 RGCE",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "EntidadFedOrigen",
+          "description": "Entidad federativa de origen",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "EntidadFedDestino",
+          "description": "Entidad federativa de destino",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "EntidadFedComprador",
+          "description": "Entidad federativa del comprador",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "EntidadFedVendedor",
+          "description": "Entidad federativa del vendedor",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "TipoOperacion",
+          "description": "Clave de tipo de operaci\u00f3n",
+          "declared_type": "CAR\u00c1CTER(1)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 1
+        },
+        {
+          "name": "ClaveDocumento",
+          "description": "Clave de documento. Ap\u00e9ndice 2, Anexo 22 RGCE",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "Fraccion",
+        "SecuenciaFraccion"
+      ],
+      "parent": "501",
+      "children": [
+        "552",
+        "553",
+        "554",
+        "555",
+        "556",
+        "557",
+        "558"
+      ],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    },
+    "552": {
+      "description": "Mercanc\u00edas (Veh\u00edculos / VIN)",
+      "group": "551",
+      "level": "partida",
+      "allows_empty": true,
+      "declared_column_count": 8,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "Fraccion",
+          "description": "Fracci\u00f3n arancelaria aplicable (TIGIE)",
+          "declared_type": "CAR\u00c1CTER(8)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 8
+        },
+        {
+          "name": "SecuenciaFraccion",
+          "description": "N\u00famero de la secuencia de la fracci\u00f3n en el pedimento",
+          "declared_type": "ENTERO(5)",
+          "nullable": false,
+          "type": "int",
+          "digits": 5
+        },
+        {
+          "name": "VinNumeroSerie",
+          "description": "VIN (N\u00famero de Identificaci\u00f3n Vehicular) o n\u00famero de serie de las mercanc\u00edas",
+          "declared_type": "CAR\u00c1CTER(17)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 17
+        },
+        {
+          "name": "KilometrajeVehiculo",
+          "description": "Kilometraje del veh\u00edculo",
+          "declared_type": "ENTERO(12)",
+          "nullable": true,
+          "type": "int",
+          "digits": 12
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "Fraccion",
+        "SecuenciaFraccion",
+        "VinNumeroSerie"
+      ],
+      "parent": "551",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "551"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            },
+            {
+              "child_column": "Fraccion",
+              "parent_column": "Fraccion"
+            },
+            {
+              "child_column": "SecuenciaFraccion",
+              "parent_column": "SecuenciaFraccion"
+            }
+          ]
+        }
+      ]
+    },
+    "553": {
+      "description": "Permisos de la partida",
+      "group": "551",
+      "level": "partida",
+      "allows_empty": true,
+      "declared_column_count": 11,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "Fraccion",
+          "description": "Fracci\u00f3n arancelaria (TIGIE)",
+          "declared_type": "CAR\u00c1CTER(8)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 8
+        },
+        {
+          "name": "SecuenciaFraccion",
+          "description": "N\u00famero de la secuencia de la fracci\u00f3n en el pedimento",
+          "declared_type": "ENTERO(5)",
+          "nullable": false,
+          "type": "int",
+          "digits": 5
+        },
+        {
+          "name": "ClavePermiso",
+          "description": "Clave de permiso. Ap\u00e9ndice 9, Anexo 22 RGCE",
+          "declared_type": "CAR\u00c1CTER(2)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 2
+        },
+        {
+          "name": "FirmaDescargo",
+          "description": "Firma electr\u00f3nica de descargo",
+          "declared_type": "CAR\u00c1CTER(17)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 17
+        },
+        {
+          "name": "NumeroPermiso",
+          "description": "N\u00famero del permiso o autorizaci\u00f3n",
+          "declared_type": "CAR\u00c1CTER(17)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 17
+        },
+        {
+          "name": "ValorComercialDolares",
+          "description": "Valor comercial en d\u00f3lares de la mercanc\u00eda",
+          "declared_type": "NUM\u00c9RICO(14,2)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 14,
+          "scale": 2
+        },
+        {
+          "name": "CantidadMUMTarifa",
+          "description": "Cantidad en unidades de medida de la tarifa (TIGIE)",
+          "declared_type": "NUM\u00c9RICO(15,3)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 15,
+          "scale": 3
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "Fraccion",
+        "SecuenciaFraccion",
+        "ClavePermiso"
+      ],
+      "parent": "551",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "551"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            },
+            {
+              "child_column": "Fraccion",
+              "parent_column": "Fraccion"
+            },
+            {
+              "child_column": "SecuenciaFraccion",
+              "parent_column": "SecuenciaFraccion"
+            }
+          ]
+        }
+      ]
+    },
+    "554": {
+      "description": "Casos de la partida",
+      "group": "551",
+      "level": "partida",
+      "allows_empty": true,
+      "declared_column_count": 9,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "Fraccion",
+          "description": "Fracci\u00f3n arancelaria (TIGIE)",
+          "declared_type": "CAR\u00c1CTER(8)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 8
+        },
+        {
+          "name": "SecuenciaFraccion",
+          "description": "N\u00famero de la secuencia de la fracci\u00f3n en el pedimento",
+          "declared_type": "ENTERO(5)",
+          "nullable": false,
+          "type": "int",
+          "digits": 5
+        },
+        {
+          "name": "ClaveCaso",
+          "description": "Clave de caso. Ap\u00e9ndice 8, Anexo 22 RGCE. Columna \"NIVEL\" = \"P\" (Partida)",
+          "declared_type": "CAR\u00c1CTER(2)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 2
+        },
+        {
+          "name": "IdentificadorCaso",
+          "description": "Identificador del caso. Ap\u00e9ndice 8, Anexo 22 RGCE, nivel \"P\"",
+          "declared_type": "CAR\u00c1CTER(20)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 20
+        },
+        {
+          "name": "ComplementoCaso",
+          "description": "Complemento del caso. Ap\u00e9ndice 8, Anexo 22 RGCE, nivel \"P\"",
+          "declared_type": "CAR\u00c1CTER(30)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 30
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "Fraccion",
+        "SecuenciaFraccion",
+        "ClaveCaso"
+      ],
+      "parent": "551",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "551"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            },
+            {
+              "child_column": "Fraccion",
+              "parent_column": "Fraccion"
+            },
+            {
+              "child_column": "SecuenciaFraccion",
+              "parent_column": "SecuenciaFraccion"
+            }
+          ]
+        }
+      ]
+    },
+    "555": {
+      "description": "Cuentas aduaneras de garant\u00eda de la partida",
+      "group": "551",
+      "level": "partida",
+      "allows_empty": true,
+      "declared_column_count": 15,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "Fraccion",
+          "description": "Fracci\u00f3n arancelaria (TIGIE)",
+          "declared_type": "CAR\u00c1CTER(8)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 8
+        },
+        {
+          "name": "SecuenciaFraccion",
+          "description": "N\u00famero de la secuencia de la fracci\u00f3n en el pedimento",
+          "declared_type": "ENTERO(5)",
+          "nullable": false,
+          "type": "int",
+          "digits": 5
+        },
+        {
+          "name": "InstitucionEmisora",
+          "description": "Clave de la instituci\u00f3n emisora, autorizada por SHCP",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "NumeroCuenta",
+          "description": "N\u00famero de cuenta aduanera y cuenta aduanera de garant\u00eda",
+          "declared_type": "ENTERO(17)",
+          "nullable": false,
+          "type": "int",
+          "digits": 17
+        },
+        {
+          "name": "FolioConstancia",
+          "description": "Folio de la constancia de dep\u00f3sito en la cuenta de garant\u00eda",
+          "declared_type": "CAR\u00c1CTER(17)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 17
+        },
+        {
+          "name": "FechaConstancia",
+          "description": "Fecha de constancia emitida por la instituci\u00f3n emisora",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "date"
+        },
+        {
+          "name": "ClaveGarantia",
+          "description": "Clave del tipo de garant\u00eda",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "ValorUnitarioTitulo",
+          "description": "Valor unitario del t\u00edtulo",
+          "declared_type": "NUM\u00c9RICO(14,4)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 14,
+          "scale": 4
+        },
+        {
+          "name": "TotalGarantia",
+          "description": "Importe total que ampara la constancia",
+          "declared_type": "NUM\u00c9RICO(14,2)",
+          "nullable": false,
+          "type": "decimal",
+          "precision": 14,
+          "scale": 2
+        },
+        {
+          "name": "CantidadUnidadesMedida",
+          "description": "Cantidad en unidades de medida del precio estimado",
+          "declared_type": "NUM\u00c9RICO(14,4)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 14,
+          "scale": 4
+        },
+        {
+          "name": "TitulosAsignados",
+          "description": "T\u00edtulos asignados",
+          "declared_type": "NUM\u00c9RICO(11,4)",
+          "nullable": true,
+          "type": "decimal",
+          "precision": 11,
+          "scale": 4
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "Fraccion",
+        "SecuenciaFraccion",
+        "NumeroCuenta",
+        "FolioConstancia"
+      ],
+      "parent": "551",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "551"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            },
+            {
+              "child_column": "Fraccion",
+              "parent_column": "Fraccion"
+            },
+            {
+              "child_column": "SecuenciaFraccion",
+              "parent_column": "SecuenciaFraccion"
+            }
+          ]
+        }
+      ]
+    },
+    "556": {
+      "description": "Tasas de contribuci\u00f3n de la partida",
+      "group": "551",
+      "level": "partida",
+      "allows_empty": true,
+      "declared_column_count": 9,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "Fraccion",
+          "description": "Fracci\u00f3n arancelaria (TIGIE)",
+          "declared_type": "CAR\u00c1CTER(8)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 8
+        },
+        {
+          "name": "SecuenciaFraccion",
+          "description": "N\u00famero de la secuencia de la fracci\u00f3n en el pedimento",
+          "declared_type": "ENTERO(5)",
+          "nullable": false,
+          "type": "int",
+          "digits": 5
+        },
+        {
+          "name": "ClaveContribucion",
+          "description": "Clave de contribuci\u00f3n. Ap\u00e9ndice 12, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "TasaContribucion",
+          "description": "Tasa de la contribuci\u00f3n",
+          "declared_type": "NUM\u00c9RICO(10,5)",
+          "nullable": false,
+          "type": "decimal",
+          "precision": 10,
+          "scale": 5
+        },
+        {
+          "name": "TipoTasa",
+          "description": "Clave de tipo de la tasa. Ap\u00e9ndice 18, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "Fraccion",
+        "SecuenciaFraccion",
+        "ClaveContribucion"
+      ],
+      "parent": "551",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "551"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            },
+            {
+              "child_column": "Fraccion",
+              "parent_column": "Fraccion"
+            },
+            {
+              "child_column": "SecuenciaFraccion",
+              "parent_column": "SecuenciaFraccion"
+            }
+          ]
+        }
+      ]
+    },
+    "557": {
+      "description": "Contribuciones (pagos) de la partida",
+      "group": "551",
+      "level": "partida",
+      "allows_empty": true,
+      "declared_column_count": 9,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "Fraccion",
+          "description": "Fracci\u00f3n arancelaria (TIGIE)",
+          "declared_type": "CAR\u00c1CTER(8)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 8
+        },
+        {
+          "name": "SecuenciaFraccion",
+          "description": "N\u00famero de la secuencia de la fracci\u00f3n en el pedimento",
+          "declared_type": "ENTERO(5)",
+          "nullable": false,
+          "type": "int",
+          "digits": 5
+        },
+        {
+          "name": "ClaveContribucion",
+          "description": "Clave de contribuci\u00f3n. Ap\u00e9ndice 12, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "FormaPago",
+          "description": "Clave de forma de pago. Ap\u00e9ndice 13, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "ImportePago",
+          "description": "Importe de pago",
+          "declared_type": "NUM\u00c9RICO(12,0)",
+          "nullable": false,
+          "type": "decimal",
+          "precision": 12,
+          "scale": 0
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "Fraccion",
+        "SecuenciaFraccion",
+        "ClaveContribucion"
+      ],
+      "parent": "551",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "551"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            },
+            {
+              "child_column": "Fraccion",
+              "parent_column": "Fraccion"
+            },
+            {
+              "child_column": "SecuenciaFraccion",
+              "parent_column": "SecuenciaFraccion"
+            }
+          ]
+        }
+      ]
+    },
+    "558": {
+      "description": "Observaciones de la partida",
+      "group": "551",
+      "level": "partida",
+      "allows_empty": true,
+      "declared_column_count": 8,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "Fraccion",
+          "description": "Fracci\u00f3n arancelaria (TIGIE)",
+          "declared_type": "CAR\u00c1CTER(8)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 8
+        },
+        {
+          "name": "SecuenciaFraccion",
+          "description": "N\u00famero de la secuencia de la fracci\u00f3n en el pedimento",
+          "declared_type": "ENTERO(5)",
+          "nullable": false,
+          "type": "int",
+          "digits": 5
+        },
+        {
+          "name": "SecuenciaObservacion",
+          "description": "N\u00famero consecutivo de las observaciones",
+          "declared_type": "ENTERO(3)",
+          "nullable": false,
+          "type": "int",
+          "digits": 3
+        },
+        {
+          "name": "Observaciones",
+          "description": "Observaciones aplicables a nivel partida",
+          "declared_type": "CAR\u00c1CTER(120)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 120
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "Fraccion",
+        "SecuenciaFraccion",
+        "SecuenciaObservacion"
+      ],
+      "parent": "551",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "551"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            },
+            {
+              "child_column": "Fraccion",
+              "parent_column": "Fraccion"
+            },
+            {
+              "child_column": "SecuenciaFraccion",
+              "parent_column": "SecuenciaFraccion"
+            }
+          ]
+        }
+      ]
+    },
+    "701": {
+      "description": "Rectificaciones (pedimentos anteriores)",
+      "group": "700",
+      "level": "pedimento",
+      "allows_empty": true,
+      "declared_column_count": 14,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "ClaveDocumento",
+          "description": "Clave de documento. Ap\u00e9ndice 2, Anexo 22 RGCE",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "FechaPago",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "date"
+        },
+        {
+          "name": "PedimentoAnterior",
+          "description": "N\u00famero de pedimento anterior",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "PatenteAnterior",
+          "description": "N\u00famero de patente del agente aduanal anterior",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "SeccionAduaneraAnterior",
+          "description": "Clave de secci\u00f3n aduanera anterior (origen del tr\u00e1nsito)",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "DocumentoAnterior",
+          "description": "Clave de documento anterior. Ap\u00e9ndice 2, Anexo 22 RGCE (en fecha de operaci\u00f3n anterior)",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "FechaOperacionAnterior",
+          "description": "Fecha en que se efectu\u00f3 la operaci\u00f3n anterior",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "date"
+        },
+        {
+          "name": "PedimentoOriginal",
+          "description": "N\u00famero de pedimento original",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "PatenteAduanalOrig",
+          "description": "N\u00famero de patente del agente aduanal original",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "SeccionAduaneraDespOrig",
+          "description": "Clave de secci\u00f3n aduanera de despacho original",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": true,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "PedimentoAnterior",
+        "PatenteAnterior",
+        "SeccionAduaneraAnterior"
+      ],
+      "parent": "501",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    },
+    "702": {
+      "description": "Diferencias de contribuciones del pedimento (rectificaci\u00f3n)",
+      "group": "700",
+      "level": "pedimento",
+      "allows_empty": true,
+      "declared_column_count": 8,
+      "columns": [
+        {
+          "name": "Patente",
+          "description": "N\u00famero de patente del agente aduanal",
+          "declared_type": "CAR\u00c1CTER(4)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 4
+        },
+        {
+          "name": "Pedimento",
+          "description": "N\u00famero asignado por el agente o apoderado aduanal",
+          "declared_type": "CAR\u00c1CTER(7)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 7
+        },
+        {
+          "name": "SeccionAduanera",
+          "description": "Clave de secci\u00f3n aduanera de despacho",
+          "declared_type": "CAR\u00c1CTER(3)",
+          "nullable": false,
+          "type": "str",
+          "max_length": 3
+        },
+        {
+          "name": "ClaveContribucion",
+          "description": "Clave de contribuci\u00f3n. Ap\u00e9ndice 12, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "FormaPago",
+          "description": "Clave de forma de pago. Ap\u00e9ndice 13, Anexo 22 RGCE",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "ImportePago",
+          "description": "Importe del pago",
+          "declared_type": "ENTERO(12)",
+          "nullable": false,
+          "type": "int",
+          "digits": 12
+        },
+        {
+          "name": "TipoPedimento",
+          "description": "Clave de tipo de pedimento",
+          "declared_type": "ENTERO(2)",
+          "nullable": false,
+          "type": "int",
+          "digits": 2
+        },
+        {
+          "name": "FechaPagoReal",
+          "description": "Fecha de pago de contribuciones y cuotas compensatorias",
+          "declared_type": "FECHA",
+          "nullable": false,
+          "type": "datetime"
+        }
+      ],
+      "primary_key": [
+        "Patente",
+        "Pedimento",
+        "SeccionAduanera",
+        "ClaveContribucion",
+        "TipoPedimento"
+      ],
+      "parent": "501",
+      "children": [],
+      "domain_catalog_refs": [],
+      "foreign_keys": [
+        {
+          "references": {
+            "table": "501"
+          },
+          "column_mapping": [
+            {
+              "child_column": "Patente",
+              "parent_column": "Patente"
+            },
+            {
+              "child_column": "Pedimento",
+              "parent_column": "Pedimento"
+            },
+            {
+              "child_column": "SeccionAduanera",
+              "parent_column": "SeccionAduanera"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "catalogs": {
+    "TipoOperacion": {
+      "observed_values": [
+        "1",
+        "2"
+      ]
+    },
+    "ClaveDocumento": {
+      "observed_values": [
+        "A1",
+        "IN",
+        "IM"
+      ]
+    },
+    "SeccionAduanera": {
+      "observed_values": [
+        "160",
+        "370",
+        "430",
+        "470",
+        "850"
+      ]
+    },
+    "PaisTransporteFacturacionDestino": {
+      "observed_values": [
+        "MEX",
+        "USA",
+        "BOL",
+        "ARG",
+        "CHL",
+        "PRY",
+        "KEN"
+      ]
+    },
+    "MonedaFacturacion": {
+      "observed_values": [
+        "USD",
+        "EUR"
+      ]
+    },
+    "UnidadMedida": {
+      "observed_values": [
+        "1",
+        "2",
+        "6",
+        "20"
+      ]
+    },
+    "ClaveCaso": {
+      "observed_values": [
+        "ED",
+        "TL",
+        "EMU",
+        "PO",
+        "EN",
+        "EO",
+        "MA",
+        "CI"
+      ]
+    },
+    "ClavePermiso": {
+      "observed_values": [
+        "N3"
+      ]
+    },
+    "MetodoValorizacion": {
+      "observed_values": [
+        "0"
+      ]
+    },
+    "ClaveContribucion": {
+      "observed_values": [
+        "1",
+        "3",
+        "15",
+        "23"
+      ]
+    },
+    "FormaPago": {
+      "observed_values": [
+        "0"
+      ]
+    },
+    "TerminoFacturacion": {
+      "observed_values": [
+        "FOB",
+        "CIF",
+        "CFR"
+      ]
+    },
+    "DestinoMercancia": {
+      "observed_values": [
+        "9"
+      ]
+    },
+    "TipoTasa": {
+      "observed_values": [
+        "1",
+        "2"
+      ]
+    },
+    "TipoPedimento": {
+      "observed_values": [
+        "1",
+        "2"
+      ]
+    },
+    "ClaveGarantia": {
+      "observed_values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    "ClaveVinculacion": {
+      "observed_values": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "TipoGuia": {
+      "observed_values": [
+        "M",
+        "H"
+      ]
+    },
+    "MedioTransporte": {
+      "observed_values": [
+        "1",
+        "7"
+      ]
+    }
+  }
+}

@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Reporte de Validación{% endblock %}
+
+{% block sidebar_files %}
+<ul class="nav flex-column mt-2">
+    {% for f in files_summary %}
+    <li class="nav-item">
+        <a class="nav-link py-1" href="{{ url_for('file_detail', file_id=f.file_id) }}" style="font-size: .82rem;">
+            <i class="bi bi-file-earmark"></i> {{ f.file_id }}
+            {% if f.errors > 0 %}
+            <span class="badge bg-danger ms-auto">{{ f.errors }}</span>
+            {% elif f.warnings > 0 %}
+            <span class="badge bg-warning text-dark ms-auto">{{ f.warnings }}</span>
+            {% else %}
+            <span class="badge bg-success ms-auto"><i class="bi bi-check"></i></span>
+            {% endif %}
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Resumen de la ejecución del pipeline</p>
+    </div>
+    <div>
+        {% if summary.success %}
+        <span class="status-badge success"><i class="bi bi-check-circle-fill"></i> Exitoso</span>
+        {% else %}
+        <span class="status-badge failure"><i class="bi bi-x-circle-fill"></i> Con errores</span>
+        {% endif %}
+        <span class="status-badge dry-run ms-2" style="text-transform: capitalize;">
+            <i class="bi bi-gear"></i> Modo: {{ summary.mode }}
+        </span>
+    </div>
+</div>
+
+<!-- Stat cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-label">Archivos procesados</div>
+                    <div class="stat-value">{{ summary.files_processed | length }}</div>
+                </div>
+                <div class="stat-icon info"><i class="bi bi-files"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-label">Errores de negocio</div>
+                    <div class="stat-value severity-error">{{ summary.business_error_count | format_number }}</div>
+                </div>
+                <div class="stat-icon danger"><i class="bi bi-exclamation-triangle"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-label">Advertencias</div>
+                    <div class="stat-value severity-warning">{{ summary.business_warning_count | format_number }}</div>
+                </div>
+                <div class="stat-icon warning"><i class="bi bi-info-circle"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-label">Duración</div>
+                    <div class="stat-value">{{ summary.duration_seconds }}s</div>
+                </div>
+                <div class="stat-icon success"><i class="bi bi-clock"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Additional stat row -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-label">Errores estructurales</div>
+                    <div class="stat-value {% if summary.structural_issue_count > 0 %}severity-error{% endif %}">
+                        {{ summary.structural_issue_count | format_number }}
+                    </div>
+                </div>
+                <div class="stat-icon {% if summary.structural_issue_count > 0 %}danger{% else %}success{% endif %}">
+                    <i class="bi bi-bricks"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-label">Errores referenciales</div>
+                    <div class="stat-value {% if summary.referential_error_count > 0 %}severity-error{% endif %}">
+                        {{ summary.referential_error_count | format_number }}
+                    </div>
+                </div>
+                <div class="stat-icon {% if summary.referential_error_count > 0 %}danger{% else %}success{% endif %}">
+                    <i class="bi bi-diagram-3"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-label">Total filas procesadas</div>
+                    <div class="stat-value">
+                        {{ metrics.rows_processed_by_file.values() | sum | format_number }}
+                    </div>
+                </div>
+                <div class="stat-icon info"><i class="bi bi-list-ol"></i></div>
+            </div>
+        </div>
+    </div>
+    {% if load_result %}
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-label">Filas cargadas</div>
+                    <div class="stat-value">{{ load_result.total_rows_loaded | format_number }}</div>
+                </div>
+                <div class="stat-icon {% if load_result.success %}success{% else %}danger{% endif %}">
+                    <i class="bi bi-database-up"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Charts row -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-6">
+        <div class="card-panel">
+            <div class="card-header-custom">
+                <h5>Errores y advertencias por archivo</h5>
+            </div>
+            <div class="p-3">
+                <div class="chart-container">
+                    <canvas id="chartByFile"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card-panel">
+            <div class="card-header-custom">
+                <h5>Filas procesadas por archivo</h5>
+            </div>
+            <div class="p-3">
+                <div class="chart-container">
+                    <canvas id="chartRows"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Files table -->
+<div class="card-panel">
+    <div class="card-header-custom">
+        <h5><i class="bi bi-table me-2"></i>Detalle por archivo</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>Archivo</th>
+                    <th class="text-end">Filas</th>
+                    <th class="text-end">Errores</th>
+                    <th class="text-end">Advertencias</th>
+                    <th class="text-end">Total violaciones</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in files_summary %}
+                <tr>
+                    <td><a class="file-link" href="{{ url_for('file_detail', file_id=f.file_id) }}">{{ f.file_id }}</a></td>
+                    <td class="text-end">{{ f.rows | format_number }}</td>
+                    <td class="text-end {% if f.errors > 0 %}severity-error{% endif %}">{{ f.errors | format_number }}</td>
+                    <td class="text-end {% if f.warnings > 0 %}severity-warning{% endif %}">{{ f.warnings | format_number }}</td>
+                    <td class="text-end">{{ f.total | format_number }}</td>
+                    <td>
+                        {% if f.errors > 0 %}
+                        <span class="status-badge failure"><i class="bi bi-x-circle-fill"></i> Error</span>
+                        {% elif f.warnings > 0 %}
+                        <span class="status-badge dry-run"><i class="bi bi-exclamation-circle-fill"></i> Advertencia</span>
+                        {% else %}
+                        <span class="status-badge success"><i class="bi bi-check-circle-fill"></i> OK</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const filesData = {{ files_summary | tojson }};
+const labels = filesData.map(f => f.file_id);
+
+new Chart(document.getElementById('chartByFile'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [
+            {
+                label: 'Errores',
+                data: filesData.map(f => f.errors),
+                backgroundColor: '#fee2e2',
+                borderColor: '#dc2626',
+                borderWidth: 1.5,
+                borderRadius: 4,
+            },
+            {
+                label: 'Advertencias',
+                data: filesData.map(f => f.warnings),
+                backgroundColor: '#fef3c7',
+                borderColor: '#d97706',
+                borderWidth: 1.5,
+                borderRadius: 4,
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } },
+        scales: {
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, ticks: { precision: 0 } }
+        }
+    }
+});
+
+const rowsData = {{ metrics.rows_processed_by_file | tojson }};
+const rowLabels = Object.keys(rowsData).sort((a, b) => parseInt(a) - parseInt(b));
+
+new Chart(document.getElementById('chartRows'), {
+    type: 'bar',
+    data: {
+        labels: rowLabels,
+        datasets: [{
+            label: 'Filas',
+            data: rowLabels.map(l => rowsData[l]),
+            backgroundColor: '#dbeafe',
+            borderColor: '#2563eb',
+            borderWidth: 1.5,
+            borderRadius: 4,
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, ticks: { precision: 0 } }
+        }
+    }
+});
+</script>
+{% endblock %}
