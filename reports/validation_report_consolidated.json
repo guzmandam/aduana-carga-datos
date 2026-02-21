@@ -27,14 +27,14 @@
       "701",
       "702"
     ],
-    "duration_seconds": 1.5744,
+    "duration_seconds": 0.9761,
     "structural_issue_count": 0,
     "referential_error_count": 0,
     "business_error_count": 119,
     "business_warning_count": 126
   },
   "metrics": {
-    "duration_seconds": 1.5744,
+    "duration_seconds": 0.9761,
     "files_processed": 23,
     "rows_processed_by_file": {
       "501": 29,

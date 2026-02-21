@@ -53,3 +53,13 @@ uv run python run_pipeline.py \
 - `reports/validation_report_consolidated.json`
 - `reports/validation_report_consolidated.html`
 - logs en `logs/`
+
+## Dashboard de visualización de reportes de ejecución del pipeline
+
+<img src="assets/report_viewer_ss.png" alt="Dashboard del pipeline" width="750">
+
+*Ejemplo de dashboard generado tras la ejecución del pipeline con reporte consolidado. Acceso vía CLI usando el comando sugerido al final de la ejecución.*
+
+```bash
+uv run run_report_viewer.py
+```
